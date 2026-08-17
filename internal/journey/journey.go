@@ -194,7 +194,7 @@ func (j *Journey) Check(stations *station.Set) (bool, string) {
 		}
 		// The train has to run on the day the traveller catches it, which for a leg
 		// boarded after a night on the way is not the day the journey began.
-		when := j.Day
+		when := j.Day.Plus(held.Board.Day)
 		if !held.Service.Days.Runs(when) {
 			return false, fmt.Sprintf("leg %d, the %s %s, runs %s and is caught on a %s",
 				at+1, held.Board, held.Service.Code, held.Service.Days.Long(), when)
